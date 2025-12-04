@@ -4,6 +4,18 @@ import time
 
 SIZE = 40
 
+
+class Apple:
+    def __init__(self, parent_screen):
+        self.image = pygame.image.load("resources/apple.jpg").convert()
+        self.parent_screen = parent_screen
+        self.x = SIZE*3
+        self.y = SIZE*3
+
+    def draw(self):
+        self.parent_screen.blit(self.image, (self.x, self.y))
+        pygame.display.flip()
+
 class Snake:
     def __init__(self, parent_screen, length):
         self.length = length
@@ -54,6 +66,12 @@ class Game:
         self. surface.fill((110, 110, 5))
         self.snake = Snake(self.surface, 6)
         self.snake.draw()
+        self.apple = Apple(self.surface)
+        self.apple.draw()
+
+    def play(self):
+        self.snake.walk()
+        self.apple.draw()
 
     def run(self):
         running = True
@@ -80,7 +98,8 @@ class Game:
                 elif event.type == QUIT:
                     running = False
 
-            self.snake.walk()
+            self.play()
+
             time.sleep(0.2)
 
 if __name__ == "__main__":
