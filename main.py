@@ -11,7 +11,25 @@ class Snake:
         self.y = 100
 
     def draw(self):
+        self.parent_screen.fill((110, 110, 5))
         self.parent_screen.blit(self.block, (self.x, self.y))
+        pygame.display.flip()
+
+    def move_left(self):
+        self.x -= 10
+        self.draw()
+
+    def move_right(self):
+        self.x += 10
+        self.draw()
+
+    def move_up(self):
+        self.y -= 10
+        self.draw()
+
+    def move_down(self):
+        self.y += 10
+        self.draw()
 
 
 
@@ -20,16 +38,33 @@ class Game:
         pygame.init()
         self.surface = pygame.display.set_mode((500, 500))
         self. surface.fill((110, 110, 5))
+        self.snake = Snake(self.surface)
+        self.snake.draw()
 
     def run(self):
-        pass
+        running = True
+
+        while running:
+            for event in pygame.event.get():
+                if event.type == KEYDOWN:
+                    if event.key == K_ESCAPE:
+                        running = False
+
+                    if event.key == K_UP:
+                        self.snake.move_up()
+
+                    if event.key == K_DOWN:
+                        self.snake.move_down()
+
+                    if event.key == K_LEFT:
+                        self.snake.move_left()
+
+                    if event.key == K_RIGHT:
+                        self.snake.move_right()
 
 
-
-def draw_block():
-    surface.fill((110,110,5))
-    surface.blit(block,(block_x,block_y))
-    pygame.display.flip()
+                elif event.type == QUIT:
+                    running = False
 
 
 
@@ -46,31 +81,8 @@ if __name__ == "__main__":
 
 
 
-    pygame.display.flip()
-
-    running = True
-
-    while running:
-        for event in pygame.event.get():
-            if event.type == KEYDOWN:
-                if event.key == K_ESCAPE:
-                    running = False
 
 
-                if event.key == K_UP:
-                    block_y -= 10
-                    draw_block()
-                if event.key == K_DOWN:
-                    block_y += 10
-                    draw_block()
-                if event.key == K_LEFT:
-                    block_x -= 10
-                    draw_block()
-                if event.key == K_RIGHT:
-                    block_x += 10
-                    draw_block()
 
-            elif event.type == QUIT:
-                running = False
 
 
