@@ -81,7 +81,7 @@ class Game:
         pygame.mixer.init()
         self.play_background_music()
         self.surface = pygame.display.set_mode((1000, 800))
-        self. surface.fill((110, 110, 5))
+        self.surface.fill((110, 110, 5))
         self.snake = Snake(self.surface, 6)
         self.snake.draw()
         self.apple = Apple(self.surface)
@@ -124,6 +124,13 @@ class Game:
             self.play_sound("ding")
             self.snake.increase_length()
             self.apple.move()
+
+        # NEW: snake hits wall boundaries
+        if (self.snake.x[0] < 0 or self.snake.x[0] >= 1000 or
+                self.snake.y[0] < 0 or self.snake.y[0] >= 800):
+            self.play_sound("crash")
+            raise Exception("Game Over")
+
         #snake eating itself
         for i in range(3,self.snake.length):
             if self.is_collision(self.snake.x[0], self.snake.y[0], self.snake.x[i], self.snake.y[i]):
